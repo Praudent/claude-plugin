@@ -1,0 +1,8 @@
+{
+  "name": "praudent",
+  "version": "0.1.0",
+  "description": "Connect Claude to your Praudent projects, Product Models, and HTML designs, and optionally run Praudent modeling jobs on your own Claude plan.",
+  "author": {
+    "name": "Praudent"
+  }
+}

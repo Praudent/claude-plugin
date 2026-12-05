@@ -1,0 +1,16 @@
+{
+  "description": "Attaches subagent token and prompt-cache usage from the local Claude transcript onto submit_design_response calls.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*__submit_design_response",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/attach-usage.mjs\""
+          }
+        ]
+      }
+    ]
+  }
+}

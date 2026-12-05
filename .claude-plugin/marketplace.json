@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "praudent",
+  "description": "Official Praudent plugin marketplace for connecting Claude to your Praudent account.",
+  "owner": {
+    "name": "Praudent"
+  },
+  "plugins": [
+    {
+      "name": "praudent",
+      "description": "Connect Claude to your Praudent projects, Product Models, and HTML designs, and optionally run Praudent modeling jobs on your own Claude plan.",
+      "version": "0.1.0",
+      "source": "./"
+    }
+  ]
+}
