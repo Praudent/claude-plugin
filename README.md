@@ -1,26 +1,26 @@
 # Praudent plugin for Claude
 
-Connects Claude Code (CLI or Claude Desktop **Code** tab) on macOS, Windows, or Linux directly to Praudent over HTTPS (`https://api.praudent.com/mcp`) with browser-approved OAuth 2.1 sign-in—no Node.js, npm, or local software required.
+Runs Praudent's Product Model and design workflow locally on your computer through one self-contained executable (`praudent-runner`), connecting Claude Code (CLI or Claude Desktop **Code** tab) on macOS (`arm64`, `x64`), Linux (`x64`), and Windows (`x64`) to your Praudent account. No system Node.js runtime is required.
 
 ## Setup
 
 1. Install this plugin in Claude:
    - `/plugin marketplace add praudent/claude-plugin`
    - `/plugin install praudent@praudent`
-2. On first connection, approve opening Praudent in your browser (or run `/mcp`, choose `praudent`, and select **Authenticate**) to sign in and grant access.
+2. Run `/praudent:bootstrap` in Claude and approve this computer in your browser on first run. Credentials are stored per-origin in `~/.praudent/credential` (`0600`).
 
-## Reading your Product Model and designs while coding
+## Starting or continuing a Project in Claude
 
-- Run `/praudent:project` to pick and bind a Praudent project to the current folder (or just ask Claude to build/inspect a Page or Journey from Praudent and it will prompt you to pick a project).
-- Claude reads your Personas, Things, Notifications, Journeys, Subtasks, Pages, Navigation, answered Decisions, Design System stylesheet/elements, and live HTML designs efficiently on demand.
+- Run `/praudent:bootstrap` to create a new Praudent Project or continue unfinished local work.
+- Praudent saves your private Draft as work finishes and gives you a direct live link. You can watch in Praudent and answer questions in either Claude or the browser.
+- Run `/praudent:model` at any time to inspect, override (`haiku`, `sonnet`, `opus`, or `fable`, and `low`/`medium`/`high` effort), or reset worker models offline on this computer.
 
-## Answering modeling runs on your Claude plan
+## Reading and ingesting existing Products
 
-1. Choose **My agent** in Praudent (click the credits item in the sidebar).
-2. Run `/praudent:run` in Claude to start answering design requests with isolated background subagents.
-3. Run `/praudent:model` at any time to inspect, override (`haiku`, `sonnet`, `opus`, or `fable`, and `low`/`medium`/`high` effort), or reset worker models.
+- Run `/praudent:project` to bind a Praudent Project to the current folder and inspect Personas, Things, Notifications, Journeys, Subtasks, Pages, Navigation, Decisions, and Designs on demand.
+- Run `/praudent:ingest` to ingest an existing codebase or running site into Praudent and optionally generate HTML designs locally.
 
-## Requirements
+## Version compatibility & local protection
 
-- Claude Code CLI or Claude Desktop (**Code** tab)
-- No Node.js or npm installation required
+- The runner negotiates protocol and graph versions with Praudent before claiming work. If an older plugin version is installed, update the plugin in Claude before resuming incompatible work.
+- Embedded prompt assets are compressed, authenticated, encrypted, and decoded only while an active call runs. Obfuscation resists casual inspection; it is not a security boundary against the local machine owner.

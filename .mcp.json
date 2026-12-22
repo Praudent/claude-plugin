@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "praudent": {
-      "type": "http",
-      "url": "https://api.praudent.com/mcp"
-    }
-  }
-}
