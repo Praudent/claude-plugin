@@ -9,11 +9,11 @@
     {
       "name": "praudent",
       "description": "Connect Claude to your Praudent projects, Product Models, and HTML designs, and optionally run Praudent modeling jobs on your own Claude plan.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source": {
         "source": "archive",
-        "url": "https://github.com/praudent/claude-plugin/releases/download/v0.3.0/claude-plugin.zip",
-        "sha256": "054d61daba6c9a750d435df38f785eaa4997ac906e4158f1e99968ec2932f797"
+        "url": "https://github.com/praudent/claude-plugin/releases/download/v0.3.1/claude-plugin.zip",
+        "sha256": "36a7eb7ace400e9a088fe0eefdf23addf0b20e0e089c74173103d24a8612b5ff"
       }
     }
   ]
